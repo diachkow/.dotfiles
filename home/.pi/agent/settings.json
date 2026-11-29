@@ -1,8 +1,8 @@
 {
   "lastChangelogVersion": "1.6.1",
   "theme": "catppuccin-mocha",
-  "defaultProvider": "opencode-go",
-  "defaultModel": "glm-5.3-flash",
+  "defaultProvider": "claude-bridge",
+  "defaultModel": "claude-opus-5-5",
   "hideThinkingBlock": true,
   "editorPaddingX": 1,
   "markdown": {
