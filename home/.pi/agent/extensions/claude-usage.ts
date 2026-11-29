@@ -1,5 +1,6 @@
 /**
- * Claude subscription usage in the pi footer, e.g. `5h 3% 2h44m · 7d 16% 3d`.
+ * Claude subscription usage in the pi footer, e.g. `Claude · 󰅐 5h 3% 󰦛 2h44m · 󰅐 7d 16% 󰦛 3d`.
+ * Icons need a Nerd Font.
  *
  * Usage comes from two sources:
  *  1. Anthropic's usage endpoint (the one behind Claude Code's `/usage`), called with the Claude Code
@@ -15,6 +16,8 @@ import type {
   ExecResult,
   ExtensionAPI,
   ExtensionContext,
+  Theme,
+  ThemeColor,
 } from "@earendil-works/pi-coding-agent";
 
 // ---------------------------------------------------------------------------
@@ -74,6 +77,15 @@ const RENDER_INTERVAL_MS = 60_000;
 const KEYCHAIN_TIMEOUT_MS = 5_000;
 const ENDPOINT_TIMEOUT_MS = 10_000;
 
+/** Nerd Font icons (Material Design set): nf-md-clock_outline, nf-md-restore. */
+const WINDOW_ICON = "\u{F0150}";
+const RESET_ICON = "\u{F099B}";
+const SEPARATOR = " · ";
+
+/** Percent-used thresholds where the number turns yellow, then red. */
+const WARNING_PERCENT = 50;
+const CRITICAL_PERCENT = 80;
+
 const MS_PER_MINUTE = 60_000;
 const MINUTES_PER_HOUR = 60;
 const MINUTES_PER_DAY = 24 * MINUTES_PER_HOUR;
@@ -90,18 +102,33 @@ function formatTimeUntil(targetMs: number, nowMs: number): string {
   return `${minutes}m`;
 }
 
-/** Footer text such as `5h 3% 2h44m · 7d 16% 3d`, or undefined when nothing is known yet. */
-function formatUsage(usage: Usage, nowMs: number): string | undefined {
-  const parts: string[] = [];
+function percentColor(percentUsed: number): ThemeColor {
+  if (percentUsed >= CRITICAL_PERCENT) return "error";
+  if (percentUsed >= WARNING_PERCENT) return "warning";
+  return "success";
+}
+
+/** One window, e.g. `󰅐 5h 3% 󰦛 2h44m`: label and icons dim, percent colored by how close to the limit. */
+function formatWindow(id: WindowId, window: UsageWindow, nowMs: number, theme: Theme): string {
+  const percent: number = Math.round(window.percentUsed);
+  let text: string = `${theme.fg("dim", `${WINDOW_ICON} ${id}`)} ${theme.fg(percentColor(percent), `${percent}%`)}`;
+  if (window.resetsAtMs !== undefined) {
+    text += ` ${theme.fg("dim", `${RESET_ICON} ${formatTimeUntil(window.resetsAtMs, nowMs)}`)}`;
+  }
+  return text;
+}
+
+/** Full footer text, or undefined when no window is known yet. */
+function formatUsage(usage: Usage, nowMs: number, theme: Theme): string | undefined {
+  const windows: string[] = [];
   for (const id of WINDOW_IDS) {
     const window: UsageWindow | undefined = usage[id];
-    if (!window) continue;
-
-    let part = `${id} ${Math.round(window.percentUsed)}%`;
-    if (window.resetsAtMs !== undefined) part += ` ${formatTimeUntil(window.resetsAtMs, nowMs)}`;
-    parts.push(part);
+    if (window) windows.push(formatWindow(id, window, nowMs, theme));
   }
-  return parts.length > 0 ? parts.join(" · ") : undefined;
+  if (windows.length === 0) return undefined;
+
+  const separator: string = theme.fg("dim", SEPARATOR);
+  return [theme.fg("accent", "Claude"), ...windows].join(separator);
 }
 
 // ---------------------------------------------------------------------------
@@ -151,7 +178,7 @@ export default function claudeUsage(pi: ExtensionAPI): void {
   let renderTimer: ReturnType<typeof setInterval> | undefined;
 
   function render(ctx: ExtensionContext): void {
-    const text: string | undefined = formatUsage(usage, Date.now());
+    const text: string | undefined = formatUsage(usage, Date.now(), ctx.ui.theme);
     if (text !== undefined) ctx.ui.setStatus(STATUS_KEY, text);
   }
 
