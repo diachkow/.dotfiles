@@ -83,14 +83,12 @@ ZSH_THEME=""
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(
-    zsh-autosuggestions
-    zsh-syntax-highlighting
-)
+plugins=()
 
 fpath=("$HOME/.zfunctions" $fpath)
 
 source $ZSH/oh-my-zsh.sh
+[[ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # User configuration
 
@@ -217,32 +215,36 @@ eval_if_cmd mise activate --shims zsh
 function mise() {
   if [[ $1 == upgrade ]] && [[ "$*" == *--bump* ]]; then
     command mise "$@"
-    local status=$?
-    if (( status == 0 )); then
+    local rc=$?
+    if (( rc == 0 )); then
       mise-upgrade-sync "${@:2}"
     fi
-    return $status
+    return $rc
   fi
   command mise "$@"
 }
 
 # OpenCode V2 work launcher. Replaces `oc -p work` — V2 has no OPENCODE_CONFIG_DIR
-# profile layering. Loads secret-backed env, then launches the mise-managed V2 binary
-# (`opencode2`) so the wrapper itself can be called `opencode` without recursion.
-function opencode() {
+# profile layering. Loads secret-backed env, then launches the V2 binary (`opencode2`)
+# so the wrapper itself can be called `opencode` without recursion. The subshell keeps
+# the tokens out of the interactive shell.
+function opencode() (
   local tok file
   for tok in BACKSTAGE_API_TOKEN JIRA_API_TOKEN; do
     file="$HOME/.secrets/$tok"
     if [[ ! -r "$file" ]]; then
       print -u2 "opencode: missing required token file: $file"
-      return 1
+      exit 1
     fi
     export "$tok=$(<"$file")" # $(<...) trims trailing newlines; never sources the file
   done
-  mise exec -- opencode2 "$@"
-}
+  opencode2 "$@"
+)
 
 # Teach skill: learning workspace root
 export TEACH_LEARNINGS_DIR="$HOME/obsidian/Personal/research/learnings"
+
+# Must stay last: wraps widgets defined above
+[[ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 
