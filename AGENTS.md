@@ -5,8 +5,8 @@
 - `home/` mirrors `$HOME`; stow links these files into the live environment.
 
 ## Key Paths
-- `home/.config/**` app configs (nvim, opencode, herdr, ghostty, starship).
-- `home/.local/bin/*` helper scripts (`mise-upgrade-sync`).
+- `home/.config/**` app configs (nvim, opencode, rex, ghostty, starship).
+- `home/.local/bin/*` helper scripts: `mise-upgrade-sync`, `work` (+ `work-start.sh`/`work-stop.sh` Raycast wrappers), `workspace`.
 - `Brewfile` curated Homebrew bundle manifest (minimal/intended deps only).
 - `scripts/stow.sh`, `scripts/restow.sh`, `scripts/unstow.sh` for symlink lifecycle.
 - `home/.config/mise/config.toml` global mise tool manifest (uv, bun, opencode, pnpm + npm/pypi CLI tools);`bootstrap.sh` applies `Brewfile` (when `brew` exists), clones oh-my-zsh when missing, runs stow, then runs `mise install` when `mise` exists.

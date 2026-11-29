@@ -15,28 +15,10 @@
 #   work status
 #
 # FortiClient: services stay resident; the VPN is toggled via the tray menu.
-#   work start home     -> caffeinate only
-#   work stop           -> VPN down + office extras stopped
-#   work status
 set -euo pipefail
 
 CAFFEINATE_PID="${HOME}/.cache/caffeinate.pid"
 FCT_TRAY_APP="/Applications/FortiClient.app/Contents/Resources/FortiTray/FortiTray.app"
-FCT_DAEMONS="
-com.fortinet.config
-com.fortinet.epctrl
-com.fortinet.forticlient.fctdnsd
-com.fortinet.fmon2
-com.fortinet.fssoagent_launchdaemon
-com.fortinet.forticlient.macos.PrivilegedHelper
-com.fortinet.sandbox
-com.fortinet.fctservctl2
-com.fortinet.fctctl
-com.fortinet.vpnctl
-com.fortinet.fctwf
-com.fortinet.fctwf2
-com.fortinet.ztnafw
-"
 
 caffeinate_running() {
 	[ -f "$CAFFEINATE_PID" ] && kill -0 "$(cat "$CAFFEINATE_PID")" 2>/dev/null

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SwiftBar plugin: shows work state in the menu bar, refreshes every minute.
+# SwiftBar plugin: shows work state in the menu bar, refreshes every 5 minutes.
 # Dropdown shows details; click "Toggle" items to start/stop.
 set -uo pipefail
 

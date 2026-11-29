@@ -40,7 +40,9 @@ HOMEBREW_NO_AUTO_UPDATE=1 brew bundle check --file ./Brewfile --no-upgrade || \
 
 Commands in `home/.local/bin/` are Stow-managed and symlinked to `~/.local/bin`.
 
-- `vibecode` - starts `opencode` with `~/.config/opencode/vibecode.jsonc` overrides
+- `mise-upgrade-sync` - commits and pushes the mise config after `mise upgrade --bump` (called by the `mise()` wrapper in `.zshrc`)
+- `work start [office|home] | stop | status` - workday switch: caffeinate, colima, 1Password, FortiClient VPN; `work-start.sh`/`work-stop.sh` are Raycast wrappers
+- `workspace [dir] [name]` - opens a Rex session with three shell tabs
 
 ## Global CLI tools
 
@@ -48,9 +50,3 @@ Managed by mise via `home/.config/mise/config.toml` (stowed to `~/.config/mise/c
 
 - `mise install` - install everything pinned in the manifest
 - `mise upgrade` - upgrade installed tools
-
-## Current migration backups
-
-- `/Users/vitaliy/.config/.pre-stow-backup-20260207-200454`
-- `/Users/vitaliy/.config/.pre-stow-backup-20260207-201517`
-- `/Users/vitaliy/.pre-stow-backup-20260207-201718`
