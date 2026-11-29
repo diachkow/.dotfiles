@@ -1,4 +1,4 @@
--- Migrated from ~/.config/ghostty/config and ~/.config/herdr/config.toml
+-- Migrated from ~/.config/ghostty/config
 rex.bind("shift+cmd+r", "client.config.reload")
 
 -- New session with three plain shell tabs in the focused pane's directory

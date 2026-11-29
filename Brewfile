@@ -1,6 +1,6 @@
 # Curated Homebrew dependencies for this dotfiles setup.
 # Keep this list minimal and intentional.
-# Homebrew itself and opencode are installed via external curl scripts.
+# Homebrew itself is installed via external curl script; CLI dev tools are mise-managed.
 
 # Relevant taps
 tap "anomalyco/tap" # hex
@@ -15,7 +15,6 @@ brew "curl"
 brew "neovim"
 brew "starship"
 brew "fastfetch"
-brew "herdr"
 
 # Container/dev runtime
 brew "colima"
