@@ -12,7 +12,7 @@ Source: https://github.com/sumup/artefakt
 
 The host only resolves on the SumUp network. If `curl` says `Could not resolve host`, the user is off VPN. Tell them so instead of retrying.
 
-Anyone on the SumUp network can open an artifact link, and artifacts can't be edited or deleted. Don't upload secrets, credentials, customer data, or personal data. To change a document, upload it again and share the new link.
+Anyone on the SumUp network can open an artifact link. Anyone who knows an ID can also replace its content without authentication; updates keep the same link and are last-write-wins, but replaced versions are kept and viewable (see "Version history"). Updates cannot change HTML to Markdown or vice versa. Don't upload secrets, credentials, customer data, or personal data. Only replace HTML with content you trust: it is served as-is and its scripts run in viewers' browsers.
 
 ## Upload API
 
@@ -24,14 +24,45 @@ Anyone on the SumUp network can open an artifact link, and artifacts can't be ed
 A successful upload returns `201 Created`:
 
 ```json
-{"id":"SB7AQFGGT3HTTW3FIXOMPSEN3N","title":"Weekly report","content_hash":"sha256:6ca1..."}
+{"id":"SB7AQFGGT3HTTW3FIXOMPSEN3N","title":"Weekly report","content_hash":"sha256:6ca1...","version_id":"Fb2Q..."}
 ```
 
-Use `id` to build the link. `content_hash` is the SHA-256 of the bytes you sent, and you can usually ignore it.
+Use `id` to build the link. `content_hash` is the SHA-256 of the bytes you sent, and you can usually ignore it. `version_id` identifies this exact version, so you can link to it even after later updates (see "Version history").
 
 Pass `title` with `--form-string`, not `-F`. With `-F`, curl treats a value starting with `@` or `<` as a file to read, and `;` as a separator.
 
+## Update an artifact
+
+Use `PUT /artifacts/<id>` to replace the document while keeping its existing link:
+
+```bash
+curl --fail-with-body -sS -X PUT \
+  https://artefakt.fleet.dev.eu-west-1.sumup.net/artifacts/<id> \
+  -F 'file=@report.md' \
+  --form-string 'title=Updated report'
+```
+
+Send exactly one file, up to 10 MiB. The file uses the same Markdown detection and UTF-8 validation as upload, but its format must match the existing artifact. An omitted title keeps the current title; an explicit empty title clears it. Success returns `200` with the same `id`, resulting `title`, the new file's SHA-256 `content_hash`, and the new `version_id`. A nonexistent ID returns `404`; invalid input returns `400` or `413` and does not change the stored artifact. A `502` or lost connection can be ambiguous: S3 may have committed the update even if the response was not received. Check the link before retrying.
+
+The endpoint has no authentication or ownership check: anyone on the SumUp network who knows the ID can replace the content. Updates are last-write-wins, but the replaced version is kept. Scripts in replaced HTML run in viewers' browsers. Only update content you trust.
+
 `--fail-with-body` makes curl exit non-zero on HTTP errors and still print the server's error message.
+
+## Version history
+
+Every version replaced by a `PUT` is kept. List them, newest first, including the current one:
+
+```bash
+curl --fail-with-body -sS https://artefakt.fleet.dev.eu-west-1.sumup.net/artifacts/<id>/versions
+```
+
+```json
+{"id":"SB7A...","versions":[{"version_id":"Fb2Q...","created_at":"2026-12-01T10:15:02.123Z","size":1834,"current":true}]}
+```
+
+To share one exact version, link to `https://artefakt.fleet.dev.eu-west-1.sumup.net/a/<id>/versions/<version_id>`, because `/a/<id>` always shows the latest. HTML versions are served byte-for-byte. Markdown versions are served as rendered HTML, not the source, so keep your own copy of the Markdown if you may need it back.
+
+To restore an old version, re-`PUT` its original source file.
 
 ## Post an HTML artifact
 
@@ -126,4 +157,6 @@ Give the user the full link on its own line so it's easy to copy. Mention the ti
 | 400 `"title" should be no longer than 256 characters` | Title over 256 bytes | Shorten it |
 | 413 | File over 10 MiB | Shrink it. Large inline images are the usual cause |
 | 404 on `/a/<id>` | Wrong or truncated id | Check the id from the upload response |
+| 404 on `PUT /artifacts/<id>` | No artifact exists with that ID | Check the id from the upload response |
+| 404 on `/artifacts/<id>/versions` or `/a/<id>/versions/<version_id>` | Unknown artifact or version ID | Check the id and `version_id` from the upload, update, or list response |
 | 502 | Storage problem on the server | Retry once, then tell the user |
