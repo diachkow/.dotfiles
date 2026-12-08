@@ -11,8 +11,8 @@ uv = "0.13.13"
 bun = "1.4.5"
 "npm:@opencode/cli" = { version = "2.4.5", allow_builds = ["@opencode/cli"] } # exposes `opencode` + `opencode2`; V1 was aqua:anomalyco/opencode
 pi = "1.8.0"        # aqua:earendil-works/pi coding agent
-"github:backnotprop/plannotator" = "0.29.20"
-"github:plannotator/plannotator-tui" = "0.19.0"
+"github:backnotprop/plannotator" = "0.29.22"
+"github:plannotator/plannotator-tui" = "0.20.0"
 "aqua:ankitpokhrel/jira-cli" = "1.7.0"
 
 # Node package manager + npm global CLI tools
