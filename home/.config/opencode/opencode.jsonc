@@ -39,6 +39,14 @@
       "honeycomb": {
         "type": "remote",
         "url": "https://mcp.eu1.honeycomb.io/mcp"
+      },
+      "slack": {
+        "type": "remote",
+        "url": "https://mcp.slack.com/mcp",
+        "oauth": {
+          "client_id": "3660753192626.8903469228982",
+          "redirect_uri": "http://localhost:8787/callback"
+        }
       }
     }
   },
