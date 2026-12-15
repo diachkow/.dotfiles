@@ -1,7 +1,6 @@
 ---
 name: teach
 description: Teach the user a programming topic or concept across sessions, with cited lessons, quizzes, code review of their exercises, and Socratic questioning. Use when the user asks to be taught, wants to study/learn something, says /teach, or asks you to verify what they learned or did in an exercise.
-disable-model-invocation: true
 argument-hint: "What would you like to learn about?"
 metadata:
   upstream: https://github.com/mattpocock/skills (MIT, see NOTICE.txt)
