@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "catppuccin-mocha",
   "defaultProvider": "claude-bridge",
   "defaultModel": "claude-opus-5-5",
@@ -17,6 +17,7 @@
   ],
   "deviceId": "e11f7b49-393c-476f-a94a-caaf08ff3891",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.26.3"
-  }
+    "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.27.0"
+  },
+  "radiusIntroShown": true
 }
