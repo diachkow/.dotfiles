@@ -30,3 +30,4 @@ pnpm = "12.29.0"
 golangci-lint = "2.16.0"
 rust = "stable"   # installed via rustup (~/.rustup, ~/.cargo); channel, not a pin: Rust ships every 6 weeks
 claude = "2.1.347"
+"github:qdrant/qcloud-cli" = "latest"
