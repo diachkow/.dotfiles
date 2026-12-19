@@ -28,6 +28,7 @@ home/.pi/agent/extensions/**/node_modules/
 
 # pi tracked resources (whitelist)
 !home/.pi/agent/settings.json
+!home/.pi/agent/claude-bridge.json
 !home/.pi/agent/tsconfig.json
 !home/.pi/agent/package.json
 !home/.pi/agent/APPEND_SYSTEM.md
