@@ -18,13 +18,6 @@ else
   printf "Brewfile not found at %s; skipping brew bundle\n" "$brewfile_path"
 fi
 
-if [[ -d "$HOME/.oh-my-zsh" ]]; then
-  printf "oh-my-zsh already installed\n"
-else
-  printf "Installing oh-my-zsh via git clone\n"
-  git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
-fi
-
 "$repo_dir/scripts/stow.sh"
 
 if command -v mise >/dev/null 2>&1; then
