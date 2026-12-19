@@ -1,6 +1,7 @@
 [user]
 	email = diachkov.v@light-it.net
 	name = vitaliy-diachkov
+	signingkey = ~/.ssh/lightit.pub
 
 [core]
 	sshCommand = ssh -i ~/.ssh/lightit -o IdentitiesOnly=yes

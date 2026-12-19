@@ -4,6 +4,17 @@
 [user]
 	email = diachkovspecial@gmail.com
 	name = diachkow
+	signingkey = ~/.ssh/personal.pub
+
+[gpg]
+	format = ssh
+
+[commit]
+	gpgsign = true
+	verbose = true
+
+[tag]
+	gpgsign = true
 
 [core]
 	editor = nvim
@@ -16,6 +27,7 @@
 
 [diff]
 	algorithm = histogram
+	colorMoved = default
 
 [push]
 	autoSetupRemote = true
