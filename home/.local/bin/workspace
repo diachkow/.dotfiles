@@ -14,4 +14,4 @@ if [[ ! -d "$dir" ]]; then
   exit 1
 fi
 
-exec rex do "$HOME/.config/rex/new_workspace.lua" "dir=$dir" "name=$name"
+exec rex "do" "$HOME/.config/rex/new_workspace.lua" "dir=$dir" "name=$name"

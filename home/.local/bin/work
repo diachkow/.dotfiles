@@ -103,8 +103,8 @@ EOF
 fct_start() {
 	if ! pgrep -xq FortiTray; then
 		open -g "$FCT_TRAY_APP" 2>/dev/null || true
-		local i
-		for i in {1..10}; do
+		local _
+		for _ in {1..10}; do
 			pgrep -xq FortiTray 2>/dev/null && break
 			sleep 1
 		done
@@ -191,7 +191,7 @@ quit_app() {
 
 cmd_stop() {
 	stop_caffeinate
-	if colima list | grep -q "default.*Running"; then
+	if grep -q "default.*Running" <<<"$(colima list)"; then
 		echo "colima: stopping..."
 		colima stop >/dev/null
 		echo "colima: stopped"
@@ -206,7 +206,7 @@ cmd_stop() {
 
 cmd_status() {
 	caffeinate_running && echo "caffeinate: running" || echo "caffeinate: off"
-	colima list | grep -q "default.*Running" && echo "colima: running" || echo "colima: off"
+	grep -q "default.*Running" <<<"$(colima list)" && echo "colima: running" || echo "colima: off"
 	pgrep -xq "1Password" && echo "1Password: running" || echo "1Password: off"
 	pgrep -xq "fctservctl2" >/dev/null 2>&1 && echo "forticlient services: running" || echo "forticlient services: off"
 	echo "forticlient vpn: $(fct_menu none)"
