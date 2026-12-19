@@ -24,7 +24,6 @@ brew "docker-compose"
 
 # Dev tooling
 brew "mise"
-brew "go"
 brew "k6"
 brew "gcx"
 brew "kubectx"
@@ -38,7 +37,6 @@ brew "fd"
 brew "fzf"
 brew "jq"
 brew "ripgrep"
-brew "tree"
 brew "zoxide"
 
 # Zsh plugins configured in ~/.zshrc
