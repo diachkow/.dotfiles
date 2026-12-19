@@ -10,24 +10,24 @@ uvx = true # pipx backend uses uv tool under the hood
 
 [tools]
 # Base toolchain
-uv = "0.13.17"
+uv = "0.14.0"
 bun = "1.4.5"
-"npm:@opencode/cli" = { version = "2.5.1", allow_builds = ["@opencode/cli"] } # exposes `opencode` + `opencode2`; V1 was aqua:anomalyco/opencode
+"npm:@opencode/cli" = { version = "2.6.3", allow_builds = ["@opencode/cli"] } # exposes `opencode` + `opencode2`; V1 was aqua:anomalyco/opencode
 pi = "1.10.0"        # aqua:earendil-works/pi coding agent
-"github:backnotprop/plannotator" = "0.29.37"
+"github:backnotprop/plannotator" = "0.29.46"
 "github:plannotator/plannotator-tui" = "0.24.0"
 "aqua:ankitpokhrel/jira-cli" = "1.7.0"
 
 # Node package manager + npm global CLI tools
-pnpm = "12.29.0"
+pnpm = "12.30.1"
 "npm:langfuse-cli" = "1.4.0"
 
 # pypi CLI tools (installed via uv tool)
 "pipx:cookiecutter" = "2.7.1"
 "pipx:posting" = "2.11.1"
-"pipx:ty" = "1.4.0"
+"pipx:ty" = "1.5.0"
 "pipx:yamllint" = "1.38.0"
 golangci-lint = "2.16.0"
 rust = "stable"   # installed via rustup (~/.rustup, ~/.cargo); channel, not a pin: Rust ships every 6 weeks
-claude = "2.1.351"
+claude = "2.1.352"
 "github:qdrant/qcloud-cli" = "latest"
