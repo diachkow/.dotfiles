@@ -44,7 +44,6 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
 # GUI apps
-cask "ghostty"
 cask "hyperkey"
 cask "stats"
 cask "swiftbar"

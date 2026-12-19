@@ -127,9 +127,6 @@ function gi() {
 # Add MYVIMRC variable to env
 export MYVIMRC=$HOME/.config/nvim/init.lua
 
-# Add alias to quickly edit ghostty config file
-alias gc="nvim $HOME/.config/ghostty/config"
-
 # Add shortcut for faster venv activation for Python
 # 'ave' stands for 'activate virtual environment'
 function ave() {

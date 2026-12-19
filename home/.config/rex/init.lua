@@ -1,4 +1,3 @@
--- Migrated from ~/.config/ghostty/config
 rex.bind("shift+cmd+r", "client.config.reload")
 
 -- New session with three plain shell tabs. dir defaults to the focused pane's
