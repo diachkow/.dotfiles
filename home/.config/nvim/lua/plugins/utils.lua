@@ -1,9 +1,6 @@
 return {
-  -- Visual selection for comments
-  { "numToStr/Comment.nvim" },
-
   -- Useful plugin to show you pending keybinds.
-  { 
+  {
     "folke/which-key.nvim",
     event = "VimEnter",
   },
@@ -16,9 +13,6 @@ return {
     opts = { signs = false },
   },
 
-  -- Notification pop-ups
-  { "j-hui/fidget.nvim" },
-
-  -- Justfile syntax/indent/filetype support
-  { "NoahTheDuke/vim-just", ft = { "just" } },
+  -- LSP progress notifications
+  { "j-hui/fidget.nvim", opts = {} },
 }

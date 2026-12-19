@@ -1,46 +1,15 @@
-local snacks_picker_exclude = {
-  "**/.git/**",
-  "**/.jj/**",
-  "**/.hg/**",
-  "**/.svn/**",
-  "**/.venv/**",
-  "**/venv/**",
-  "**/.tox/**",
-  "**/node_modules/**",
-  "**/.direnv/**",
-  "**/.mypy_cache/**",
-  "**/.pytest_cache/**",
-  "**/.ruff_cache/**",
-  "**/__pycache__/**",
-  "**/.idea/**",
-  "**/.vscode/**",
-}
-
 return {
   {
     "folke/snacks.nvim",
-    event = "VimEnter",
-    dependencies = {
-      { "nvim-tree/nvim-web-devicons" },
-    },
+    -- Load at startup: the `Snacks` global is used by LspAttach and oil callbacks
+    lazy = false,
+    priority = 1000,
     opts = {
       image = {},
       rename = {},
       input = {},
       picker = {
         ui_select = true,
-        sources = {
-          files = {
-            follow = true,
-            hidden = true,
-            exclude = snacks_picker_exclude,
-          },
-          grep = {
-            follow = true,
-            hidden = true,
-            exclude = snacks_picker_exclude,
-          },
-        },
         layout = {
           cycle = true,
         },

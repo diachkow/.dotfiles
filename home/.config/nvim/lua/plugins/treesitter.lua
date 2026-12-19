@@ -7,19 +7,18 @@ return {
     build = ":TSUpdate",
     config = function()
       local ts = require("nvim-treesitter")
+      -- Query-only deps (ecma, jsx, html_tags) are pulled in via `requires` and aren't reported by
+      -- get_installed("parsers"), so listing them would re-run install on every startup.
       local ensure_installed = {
         "bash",
         "dockerfile",
-        "ecma",
         "gitignore",
         "go",
         "gomod",
         "gosum",
         "html",
-        "html_tags",
         "javascript",
         "json",
-        "jsx",
         "just",
         "lua",
         "markdown",

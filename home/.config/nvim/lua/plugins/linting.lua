@@ -6,28 +6,13 @@ return {
     config = function()
       local lint = require("lint")
 
-      local function does_command_exist(cmd)
-        return vim.fn.executable(cmd) == 1
-      end
-
-      local grouped_linters_configs = {
-        {
-          filetypes = { "go" },
-          linters = does_command_exist("golangci-lint") and { "golangcilint" } or {},
-        },
-      }
-
       lint.linters_by_ft = {}
-      for _, config_entry in ipairs(grouped_linters_configs) do
-        if #config_entry.linters > 0 then
-          for _, filetype in ipairs(config_entry.filetypes) do
-            lint.linters_by_ft[filetype] = config_entry.linters
-          end
-        end
+      if vim.fn.executable("golangci-lint") == 1 then
+        lint.linters_by_ft.go = { "golangcilint" }
       end
 
-      -- Autocommand to execute the actual linting
-      vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
+      -- golangci-lint reads the file from disk, so lint only when the file is read or written
+      vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
         group = vim.api.nvim_create_augroup("lint", { clear = true }),
         callback = function()
           if vim.bo.modifiable then

@@ -1,18 +1,12 @@
 -- Reset leader key to Space
 -- !! Important !! This **must** happen before any other configuration
 vim.g.mapleader = " "
-vim.g.localmapleader = " "
+vim.g.maplocalleader = " "
 
 -- Clear highlight search on <Esc>
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
--- Diagnostic keymaps
-vim.keymap.set("n", "[d", function()
-  vim.diagnostic.jump({ count = -1 })
-end, { desc = "Go to previous [D]iagnostic message" })
-vim.keymap.set("n", "]d", function()
-  vim.diagnostic.jump({ count = 1 })
-end, { desc = "Go to next [D]iagnostic message" })
+-- Diagnostic keymaps ([d / ]d are Neovim defaults)
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic [E]rror messages" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 

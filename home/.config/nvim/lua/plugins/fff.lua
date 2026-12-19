@@ -11,9 +11,6 @@ return {
         modes = { "plain", "regex", "fuzzy" },
       },
     },
-    config = function(_, opts)
-      require("fff").setup(opts)
-    end,
     keys = {
       {
         "<leader>sf",

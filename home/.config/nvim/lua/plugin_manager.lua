@@ -24,23 +24,6 @@ require("lazy").setup({
   install = {
     colorscheme = { "catppuccin" },
   },
-  ui = {
-    icons = {
-      cmd = "⌘",
-      config = "🛠",
-      event = "📅",
-      ft = "📂",
-      init = "⚙",
-      keys = "🗝",
-      plugin = "🔌",
-      runtime = "💻",
-      require = "🌙",
-      source = "📄",
-      start = "🚀",
-      task = "📌",
-      lazy = "💤 ",
-    },
-  },
   change_detection = {
     enabled = true,
     notify = false,

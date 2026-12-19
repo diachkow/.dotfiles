@@ -13,6 +13,10 @@ return {
         desc = "[F]ormat file",
       },
     },
+    init = function()
+      -- Use conform for gq
+      vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
+    end,
     config = function()
       local conform = require("conform")
       local js_formatters = { "oxfmt", "oxlint" }
@@ -51,25 +55,8 @@ return {
           vue = js_formatters,
           graphql = { "oxfmt" },
           handlebars = { "oxfmt" },
-          python = function(bufnr)
-            local fallback_formatters = {}
-            local append_default_formatter = function(formatter_name)
-              if conform.get_formatter_info(formatter_name, bufnr) then
-                table.insert(fallback_formatters, formatter_name)
-              end
-            end
-
-            append_default_formatter("isort")
-            append_default_formatter("black")
-
-            -- Check if ruff is available
-            if conform.get_formatter_info("ruff_format", bufnr) then
-              return { "ruff_format", "ruff_fix" }
-            end
-
-            -- Return fallback formatters by default
-            return fallback_formatters
-          end,
+          -- Fix first, then format: fixes (e.g. removed imports) can leave unformatted code
+          python = { "ruff_fix", "ruff_format" },
         },
         default_format_opts = {
           lsp_format = "fallback",
@@ -94,9 +81,6 @@ return {
           return { timeout_ms = 800, lsp_format = "fallback" }
         end,
         notify_on_error = true,
-        init = function()
-          vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
-        end,
       })
     end,
   },

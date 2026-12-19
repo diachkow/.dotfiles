@@ -6,7 +6,6 @@ function M.apply_config()
   require("base_config.behavior")
   require("base_config.appearance")
   require("base_config.commands")
-  require("base_config.ftmapping")
 end
 
 return M

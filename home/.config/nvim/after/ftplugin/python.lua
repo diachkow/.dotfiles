@@ -1,7 +1,2 @@
--- use pep8 standards
-vim.opt_local.expandtab = true
-vim.opt_local.shiftwidth = 4
-vim.opt_local.tabstop = 4
-vim.opt_local.softtabstop = 4
-
+-- Indent (expandtab, 4) comes from the runtime ftplugin (g:python_recommended_style)
 vim.opt_local.colorcolumn = "79"

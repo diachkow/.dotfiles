@@ -1,5 +1,10 @@
--- Enable 24-bit colors
-vim.opt.termguicolors = true
+-- EXPERIMENTAL (0.12+): redesigned message/cmdline UI, no "Press ENTER" prompts, highlighted cmdline,
+-- messages pager in a real buffer. Remove this line to go back to the legacy message grid.
+require("vim._core.ui2").enable()
+
+-- Default border for floating windows (LSP hover, diagnostics, blink, gitsigns, ...) and the popup menu
+vim.o.winborder = "rounded"
+vim.o.pumborder = "rounded"
 
 -- Show line numbers
 vim.opt.number = true
