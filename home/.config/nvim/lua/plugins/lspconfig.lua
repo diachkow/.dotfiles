@@ -96,6 +96,15 @@ return {
         },
       })
 
+      -- Rust LSP: rust-analyzer comes from the rustup toolchain (mise), not mason, so it matches rustc
+      vim.lsp.config("rust_analyzer", {
+        settings = {
+          ["rust-analyzer"] = {
+            check = { command = "clippy" }, -- clippy diagnostics on save instead of plain `cargo check`
+          },
+        },
+      })
+
       -- Typos LSP setup
       vim.lsp.config("typos_lsp", {
         init_options = {
@@ -135,6 +144,7 @@ return {
         "ty",
         "ruff",
         "gopls",
+        "rust_analyzer",
         "lua_ls",
         "ts_ls",
         "oxlint",

@@ -44,6 +44,7 @@ return {
         formatters_by_ft = {
           lua = { "stylua" },
           go = { "gofumpt" },
+          rust = { "rustfmt" },
           javascript = js_formatters,
           typescript = js_formatters,
           javascriptreact = js_formatters,

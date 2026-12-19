@@ -28,6 +28,6 @@ pnpm = "12.30.1"
 "pipx:ty" = "1.5.0"
 "pipx:yamllint" = "1.38.0"
 golangci-lint = "2.16.0"
-rust = "stable"   # installed via rustup (~/.rustup, ~/.cargo); channel, not a pin: Rust ships every 6 weeks
+rust = { version = "stable", components = ["rust-analyzer", "clippy", "rustfmt"] } # installed via rustup (~/.rustup, ~/.cargo); channel, not a pin: Rust ships every 6 weeks
 claude = "2.1.352"
 "github:qdrant/qcloud-cli" = "latest"
