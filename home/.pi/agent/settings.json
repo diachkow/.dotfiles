@@ -4,9 +4,10 @@
   "defaultProvider": "claude-bridge",
   "defaultModel": "claude-opus-5-5",
   "hideThinkingBlock": true,
-  "editorPaddingX": 1,
+  "editorPaddingX": 0,
   "markdown": {
-    "codeBlockIndent": ""
+    "codeBlockIndent": "",
+    "mermaid": "streaming"
   },
   "packages": [
     "npm:@plannotator/pi-extension",
@@ -20,5 +21,12 @@
     "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.27.0"
   },
   "radiusIntroShown": true,
-  "outputPad": 1
+  "outputPad": 0,
+  "showHardwareCursor": true,
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "defaultProjectTrust": "ask",
+  "tuiMode": "fullscreen",
+  "fullscreenExitOutput": "transcript"
 }
