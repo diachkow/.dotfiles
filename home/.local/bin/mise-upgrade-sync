@@ -4,8 +4,7 @@ set -euo pipefail
 # Commit & push the dotfiles-managed mise config after `mise upgrade --bump`.
 # Called automatically by the `mise()` wrapper function in ~/.zshrc.
 #
-# Usage: mise-upgrade-sync [upgrade args...]   (used for the commit message;
-#                                              flags are filtered out)
+# Usage: mise-upgrade-sync
 
 # Locate the mise config; bail silently if absent (mise not managed here)
 config="$HOME/.config/mise/config.toml"
@@ -34,12 +33,6 @@ fi
 
 rel_path="${real_config#"$repo"/}"
 
-# Build commit subject from the upgrade args (drop flags/subcommand)
-tools=()
-for arg in "$@"; do
-    [[ $arg == upgrade || $arg == -* ]] && continue
-    tools+=("$arg")
-done
 subject="chore(mise): upgrade dependencies"
 
 # Commit ONLY the mise config, leaving any other working-tree changes alone

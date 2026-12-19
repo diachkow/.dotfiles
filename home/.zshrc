@@ -210,11 +210,11 @@ eval_if_cmd mise activate --shims zsh
 # Wrap `mise` to auto-commit & push the dotfiles-managed config after
 # `mise upgrade <tools> --bump` (see ~/.local/bin/mise-upgrade-sync).
 function mise() {
-  if [[ $1 == upgrade ]] && [[ "$*" == *--bump* ]]; then
+  if [[ $1 == (upgrade|up) ]] && [[ "$*" == *--bump* ]]; then
     command mise "$@"
     local rc=$?
     if (( rc == 0 )); then
-      mise-upgrade-sync "${@:2}"
+      mise-upgrade-sync
     fi
     return $rc
   fi
