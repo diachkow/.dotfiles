@@ -19,10 +19,11 @@ cd ~/.dotfiles
 
 ## Commands
 
-- `./bootstrap.sh` - apply `Brewfile`, clone `oh-my-zsh` when missing, stow `home`, then run `mise install` for global tools
+- `./bootstrap.sh` - apply `Brewfile`, stow `home`, then run `mise install` for global tools
 - `./scripts/stow.sh` - stow `home`
 - `./scripts/restow.sh` - restow `home` after file moves/renames
 - `./scripts/unstow.sh` - remove symlinks managed by `home`
+- `mise run check` - shellcheck the scripts and check nvim Lua formatting (tools pinned in the repo-root `mise.toml`)
 
 ## Brew bundle
 

@@ -1,0 +1,17 @@
+# Repo-only tools and tasks (not stowed). Run all checks with: mise run check
+
+[tools]
+shellcheck = "0.12.0"
+stylua = "2.7.0"
+
+[tasks."check:shell"]
+description = "Lint shell scripts"
+run = "shellcheck bootstrap.sh scripts/*.sh home/.local/bin/* home/.config/swiftbar/plugins/*.sh"
+
+[tasks."check:lua"]
+description = "Check nvim Lua formatting"
+run = "stylua --check --config-path home/.config/nvim/stylua.toml home/.config/nvim"
+
+[tasks.check]
+description = "Run all checks"
+depends = ["check:*"]
