@@ -14,7 +14,7 @@ uv = "0.14.0"
 bun = "1.5.0"
 node = "26.15.1" # runtime for the npm: tools below
 go = "1.27.5"
-"npm:@opencode/cli" = { version = "2.6.4", allow_builds = ["@opencode/cli"] } # exposes `opencode` + `opencode2`; V1 was aqua:anomalyco/opencode
+"npm:@opencode/cli" = { version = "2.6.6", allow_builds = ["@opencode/cli"] } # exposes `opencode` + `opencode2`; V1 was aqua:anomalyco/opencode
 pi = "1.10.0"        # aqua:earendil-works/pi coding agent
 "github:backnotprop/plannotator" = "0.29.47"
 "github:plannotator/plannotator-tui" = "0.24.0"
