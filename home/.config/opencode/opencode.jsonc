@@ -54,7 +54,6 @@
     {
       "package": "@plannotator/opencode@0.28.61",
       "options": { "workflow": "manual" }
-    },
-    "@dietrichgebert/ponytail@5.3.3"
+    }
   ]
 }
