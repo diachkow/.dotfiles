@@ -5,7 +5,7 @@
 - `home/` mirrors `$HOME`; stow links these files into the live environment.
 
 ## Key Paths
-- `home/.agents/skills/` shared agent skills (pi, opencode and Cursor all read `~/.agents/skills`); `home/.cursor/skills/` holds symlinks to the work skills in `home/.config/opencode/skills/`.
+- `home/.agents/skills/` shared agent skills (pi, opencode and Cursor all read `~/.agents/skills`); `home/.config/opencode/skills/` skills for opencode and Cursor only, not pi (work skills, `module-design`, `test-quality`); `home/.cursor/skills/` holds symlinks to them.
 - `home/.config/**` app configs (nvim, opencode, rex, starship).
 - `home/.local/bin/*` helper scripts: `mise-upgrade-sync`, `work` (+ `work-start.sh`/`work-stop.sh` Raycast wrappers), `workspace`.
 - `Brewfile` curated Homebrew bundle manifest (minimal/intended deps only).
