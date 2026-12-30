@@ -145,6 +145,7 @@ return {
         "ruff",
         "gopls",
         "rust_analyzer",
+        "blood", -- ships with the compiler (mise), not mason
         "lua_ls",
         "ts_ls",
         "oxlint",

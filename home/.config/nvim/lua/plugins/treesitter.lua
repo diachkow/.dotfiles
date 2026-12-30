@@ -11,6 +11,7 @@ return {
       -- get_installed("parsers"), so listing them would re-run install on every startup.
       local ensure_installed = {
         "bash",
+        "blood",
         "dockerfile",
         "gitignore",
         "go",
@@ -53,6 +54,21 @@ return {
       -- Keep generated parsers out of the plugin checkout so stale copies do not shadow Neovim's bundled parsers.
       ts.setup({
         install_dir = vim.fn.stdpath("data") .. "/site",
+      })
+
+      -- Blood isn't in nvim-treesitter's registry; its queries come from lua/plugins/blood.lua.
+      -- Without a revision :TSUpdate would never update it, so bump this when the grammar changes.
+      vim.api.nvim_create_autocmd("User", {
+        group = vim.api.nvim_create_augroup("treesitter-custom-parsers", { clear = true }),
+        pattern = "TSUpdate",
+        callback = function()
+          require("nvim-treesitter.parsers").blood = {
+            install_info = {
+              url = "https://github.com/anomalyco/tree-sitter-blood",
+              revision = "53868306130cb4039580b2d12bf9d57684f93ab8",
+            },
+          }
+        end,
       })
 
       vim.api.nvim_create_user_command("TSInstallRequired", function()
