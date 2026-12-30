@@ -14,10 +14,10 @@ uv = "0.14.0"
 bun = "1.5.0"
 node = "26.15.1" # runtime for the npm: tools below
 go = "1.27.5"
-"npm:@opencode/cli" = { version = "2.6.7", allow_builds = ["@opencode/cli"] } # exposes `opencode` + `opencode2`; V1 was aqua:anomalyco/opencode
+"npm:@opencode/cli" = { version = "2.7.0", allow_builds = ["@opencode/cli"] } # exposes `opencode` + `opencode2`; V1 was aqua:anomalyco/opencode
 pi = "1.12.0"        # aqua:earendil-works/pi coding agent
-"github:backnotprop/plannotator" = "0.29.55"
-"github:plannotator/plannotator-tui" = "0.25.0"
+"github:backnotprop/plannotator" = "0.29.61"
+"github:plannotator/plannotator-tui" = "0.27.1"
 "aqua:ankitpokhrel/jira-cli" = "1.7.0"
 
 # Node package manager + npm global CLI tools
@@ -33,4 +33,4 @@ golangci-lint = "2.16.0"
 rust = { version = "stable", components = ["rust-analyzer", "clippy", "rustfmt"] } # installed via rustup (~/.rustup, ~/.cargo); channel, not a pin: Rust ships every 6 weeks
 claude = "2.1.358"
 "github:qdrant/qcloud-cli" = "0.37.0"
-"github:anomalyco/blood" = "0.0.23"
+"github:anomalyco/blood" = "0.0.26"
